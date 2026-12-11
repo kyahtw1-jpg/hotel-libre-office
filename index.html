@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="리브레 비서실">
+<link rel="manifest" href="manifest.webmanifest">
+<title>호텔 리브레 비서실</title>
+<meta name="description" content="호텔 리브레 운영을 한 화면에서 보는 혼자 쓰는 프런트. 채널 8곳 현황, 리뷰 점검 준비, 할 일과 메모.">
+<meta property="og:title" content="호텔 리브레 비서실">
+<meta property="og:description" content="채널 현황 · 리뷰 점검 · 할 일 · 메모">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2324365a'/%3E%3Cpath d='M22 18h8v22h13v6H22z' fill='%23d9b05a'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f6f4ee;
+    --card:#fffdf9;
+    --card-2:#f3f4f8;
+    --ink:#202634;
+    --ink-2:#5b6477;
+    --ink-3:#8e97a8;
+    --line:#e3e0d6;
+    --line-2:#eeebe2;
+    --accent:#2f5d8c;
+    --accent-d:#20456c;
+    --accent-l:#a9c6e4;
+    --accent-wash:#eaf1f8;
+    --gold:#b8863a;
+    --gold-wash:#fbf2e1;
+    --rose:#c9554e;
+    --sky:#d9e7f2;
+    --shadow-sm:0 1px 2px rgba(32,38,52,.07);
+    --shadow:0 1px 2px rgba(32,38,52,.06), 0 10px 26px -16px rgba(32,38,52,.42);
+    --radius:18px;
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#12161f;
+      --card:#1a1f2a;
+      --card-2:#212836;
+      --ink:#eef1f6;
+      --ink-2:#b3bccb;
+      --ink-3:#7f8899;
+      --line:#303846;
+      --line-2:#272e3a;
+      --accent:#7ea9d6;
+      --accent-d:#5b8ec2;
+      --accent-wash:#1d2a3a;
+      --gold:#d9b05a;
+      --gold-wash:#2f2818;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -16px rgba(0,0,0,.9);
+      --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:var(--paper);overscroll-behavior-y:contain}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 500px at 12% -12%, rgba(47,93,140,.11), transparent 60%),
+      radial-gradient(900px 420px at 102% 0%, rgba(184,134,58,.10), transparent 55%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--font);
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+    overscroll-behavior-y:contain;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+  /* 홈 화면 앱(standalone)에서 노치·홈 인디케이터에 가리지 않도록 */
+  @supports (padding:env(safe-area-inset-top)){
+    .wrap{
+      padding-top:env(safe-area-inset-top);
+      padding-bottom:calc(40px + env(safe-area-inset-bottom));
+      padding-left:calc(16px + env(safe-area-inset-left));
+      padding-right:calc(16px + env(safe-area-inset-right));
+    }
+    .chips.chips{top:env(safe-area-inset-top)}
+  }
+  @media (display-mode:standalone){
+    .top.top{padding-top:14px}
+    .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  }
+  a{color:inherit}
+
+  /* ---------- top ---------- */
+  .top{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:20px 2px 14px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .mark{
+    width:44px;height:44px;flex:none;border-radius:13px;
+    background:linear-gradient(140deg,#fff,#f1e6cf);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);
+    display:grid;place-items:center;
+  }
+  @media (prefers-color-scheme: dark){ .mark{background:linear-gradient(140deg,#2a3040,#1d222d)} }
+  .brand h1{
+    margin:0;font-size:19px;letter-spacing:-.035em;line-height:1.25;font-weight:800;
+  }
+  .brand p{
+    margin:1px 0 0;font-size:12px;color:var(--ink-2);letter-spacing:-.01em;
+  }
+  .clock{text-align:right;flex:none}
+  .clock strong{
+    display:block;font-size:17px;font-weight:750;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
+  }
+  .clock span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:-1px}
+
+  /* ---------- nav chips ---------- */
+  .chips{
+    position:sticky;top:0;z-index:20;
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+    padding:9px 2px;margin:0 -2px 12px;
+    background:linear-gradient(to bottom, var(--paper) 62%, rgba(0,0,0,0));
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;appearance:none;border:1px solid var(--line);background:var(--card);
+    color:var(--ink-2);font:inherit;font-size:12.5px;font-weight:650;
+    padding:7px 13px;border-radius:999px;cursor:pointer;
+    box-shadow:var(--shadow-sm);transition:transform .12s ease, color .15s, border-color .15s;
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  }
+  .chip:hover{color:var(--ink);border-color:#cfc9bb}
+  .chip:active{transform:scale(.97)}
+  .chip.on{background:var(--accent-wash);border-color:#c3d7ea;color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .chip.on{border-color:#34506d} }
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px;margin:0 0 14px;
+  }
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 2px 10px}
+  .sec-head:first-of-type{margin-top:0}
+  .sec-head h2{
+    margin:0;font-size:15.5px;letter-spacing:-.03em;font-weight:800;display:flex;align-items:center;gap:7px;
+  }
+  .sec-head h2 .ico{font-size:15px}
+  .sec-head .meta{font-size:11.5px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .note{font-size:12px;color:var(--ink-3);line-height:1.6;margin:12px 2px 0}
+
+  /* ---------- room ---------- */
+  .room-card{padding:10px 10px 8px;overflow:hidden}
+  .room{
+    position:relative;width:100%;
+    border-radius:14px;overflow:hidden;
+    background:#24365a;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.16), inset 0 22px 40px -28px rgba(0,0,0,.7);
+  }
+  .room svg{display:block;width:100%;height:auto;font-family:var(--font)}
+  .obj{cursor:pointer;transition:filter .16s ease}
+  .obj:hover{filter:brightness(1.09) drop-shadow(0 3px 5px rgba(10,16,30,.5))}
+  .obj:focus{outline:none;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 3px #d9b05a)}
+  .obj:active{filter:brightness(.97)}
+
+  .bubble{
+    position:absolute;left:2%;bottom:55%;max-width:min(44%, 240px);
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:8px 11px;font-size:12.5px;line-height:1.5;color:var(--ink);
+    box-shadow:0 6px 16px -10px rgba(10,16,30,.85);
+    pointer-events:none;letter-spacing:-.02em;
+    transform-origin:20% 100%;
+    animation:pop .45s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  .bubble b{font-weight:750}
+  .bubble::before{
+    content:"";position:absolute;left:18px;bottom:-7px;width:12px;height:12px;
+    background:var(--card);border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);
+    transform:rotate(45deg);border-bottom-right-radius:3px;
+  }
+  .bubble.flash{animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes pop{from{opacity:0;transform:scale(.9) translateY(4px)}to{opacity:1;transform:none}}
+
+  .hint{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    font-size:11.5px;color:var(--ink-3);margin:9px 0 4px;letter-spacing:-.01em;
+  }
+  .hint .pulse{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(47,93,140,.6);animation:ring 2.6s infinite}
+  @keyframes ring{
+    0%{box-shadow:0 0 0 0 rgba(47,93,140,.5)}
+    70%{box-shadow:0 0 0 7px rgba(47,93,140,0)}
+    100%{box-shadow:0 0 0 0 rgba(47,93,140,0)}
+  }
+
+  /* ---------- pickle animation ---------- */
+  .pickle{transform-origin:66px 150px;animation:bob 3.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+  .lid{transform-box:fill-box;transform-origin:center top;transform:scaleY(0);animation:blink 5.6s infinite}
+  .lid.b{animation-delay:.05s}
+  @keyframes blink{
+    0%,92%{transform:scaleY(0)}
+    94%,97%{transform:scaleY(1)}
+    99%,100%{transform:scaleY(0)}
+  }
+  .glow{animation:glow 6s ease-in-out infinite}
+  @keyframes glow{0%,100%{opacity:.6}50%{opacity:.95}}
+  .star{animation:twinkle 5s ease-in-out infinite}
+  .star.s2{animation-delay:1.6s}
+  @keyframes twinkle{0%,100%{opacity:.35}50%{opacity:.9}}
+
+  /* ---------- platforms ---------- */
+  .pf-grid{display:grid;gap:10px;grid-template-columns:1fr}
+  @media (min-width:520px){ .pf-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:700px){ .pf-grid{grid-template-columns:repeat(3,1fr)} }
+  .pf{
+    border:1px solid var(--line-2);border-radius:14px;padding:12px 12px 11px;
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    display:flex;flex-direction:column;
+  }
+  .pf .who{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:750;color:var(--ink-2)}
+  .pf .who .badge{margin-left:auto}
+  .pf .pip{width:8px;height:8px;border-radius:3px;flex:none}
+  .pf .fig{display:flex;align-items:baseline;gap:6px;margin:9px 0 0}
+  .pf .num{font-size:25px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .pf .num.na{font-size:18px;color:var(--ink-3);letter-spacing:-.02em}
+  .pf .cnt{font-size:11.5px;color:var(--ink-3);font-weight:600}
+  .pf .st{font-size:11.5px;line-height:1.5;color:var(--ink-3);margin:6px 0 0}
+  .badge{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:10.5px;font-weight:750;padding:3px 7px;border-radius:7px;letter-spacing:-.01em;
+  }
+  .badge.wait{background:var(--gold-wash);color:#9a6a1c}
+  @media (prefers-color-scheme: dark){ .badge.wait{color:#dfb872} }
+  .badge.ok{background:var(--accent-wash);color:var(--accent)}
+  .badge .d{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.8}
+  .go{
+    margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    width:100%;appearance:none;border:1px solid var(--line);background:var(--card);
+    color:var(--ink-2);font:inherit;font-size:12px;font-weight:700;
+    padding:8px 11px;border-radius:10px;cursor:pointer;text-decoration:none;
+    transition:border-color .15s, color .15s, transform .12s;
+  }
+  .go:hover{border-color:#cdc2ab;color:var(--ink)}
+  .go:active{transform:scale(.99)}
+  .go span{font-size:11px;color:var(--ink-3);font-weight:700}
+
+  /* ---------- readiness / schedule ---------- */
+  .next{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent-wash),var(--card));
+    border:1px solid #cfdcec;border-radius:14px;padding:12px 14px;margin-bottom:14px;
+  }
+  @media (prefers-color-scheme: dark){ .next{border-color:#2d4056} }
+  .next .k{font-size:11.5px;color:var(--accent);font-weight:750;letter-spacing:-.01em}
+  .next .v{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+  .next .v small{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+  .next .sep{width:1px;height:32px;background:#cfdcec}
+  @media (prefers-color-scheme: dark){ .next .sep{background:#2d4056} }
+  .slots{display:flex;gap:6px;margin-top:4px}
+  .slot{
+    font-size:11.5px;font-weight:750;color:var(--ink-2);
+    border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:var(--card);
+    font-variant-numeric:tabular-nums;
+  }
+  .timeline{position:relative;margin:2px 0 0;padding:0;list-style:none}
+  .timeline li{position:relative;padding:0 0 14px 26px;font-size:13px;color:var(--ink-2)}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{
+    content:"";position:absolute;left:2px;top:4px;width:11px;height:11px;border-radius:50%;
+    background:var(--card);border:2.5px solid #d9d2c2;
+  }
+  .timeline li::after{
+    content:"";position:absolute;left:7px;top:19px;bottom:0;width:1.5px;background:var(--line);
+  }
+  .timeline li:last-child::after{display:none}
+  .timeline li.done::before{border-color:var(--accent);background:var(--accent)}
+  .timeline li.now::before{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,134,58,.13)}
+  .timeline .t{font-weight:800;color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums;margin-right:7px}
+  .timeline p{margin:2px 0 0;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+
+  /* ---------- todo / memo ---------- */
+  .prog{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .bar{flex:1;height:7px;border-radius:99px;background:var(--line-2);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent-l),var(--accent));transition:width .35s ease}
+  .prog .pct{font-size:11.5px;font-weight:750;color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+  ul.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  ul.todo li{display:flex;align-items:flex-start;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line-2)}
+  ul.todo li:last-child{border-bottom:0}
+  .ck{
+    appearance:none;flex:none;width:21px;height:21px;margin:1px 0 0;border-radius:7px;
+    border:1.8px solid #d4cdbd;background:var(--card);cursor:pointer;position:relative;
+    transition:background .15s, border-color .15s, transform .12s;
+  }
+  .ck:hover{border-color:var(--accent)}
+  .ck:active{transform:scale(.92)}
+  .ck:checked{background:var(--accent);border-color:var(--accent)}
+  .ck:checked::after{
+    content:"";position:absolute;left:6px;top:2.5px;width:6px;height:11px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg);
+  }
+  .txt{flex:1;font-size:13.5px;line-height:1.5;transition:color .15s}
+  li.done .txt{color:var(--ink-3);text-decoration:line-through;text-decoration-color:#cbc3b2}
+  .del{
+    appearance:none;border:0;background:transparent;color:#bdb6a6;font-size:16px;line-height:1;
+    padding:2px 4px;cursor:pointer;border-radius:6px;flex:none;transition:color .15s, background .15s;
+  }
+  .del:hover{color:var(--rose);background:rgba(201,85,78,.08)}
+  .add{display:flex;gap:8px;margin-top:12px}
+  .add input{
+    flex:1;min-width:0;font:inherit;font-size:13.5px;color:var(--ink);
+    background:var(--card-2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .add input::placeholder{color:var(--ink-3)}
+  .add input:focus{outline:none;border-color:#a9c6e4;box-shadow:0 0 0 3px rgba(47,93,140,.14);background:var(--card)}
+  .add button{
+    appearance:none;border:0;background:var(--accent);color:#f7fbff;font:inherit;font-size:13px;font-weight:800;
+    padding:0 16px;border-radius:11px;cursor:pointer;box-shadow:0 2px 0 var(--accent-d);transition:transform .12s, filter .15s;
+  }
+  .add button:hover{filter:brightness(1.06)}
+  .add button:active{transform:translateY(1px);box-shadow:0 1px 0 var(--accent-d)}
+  .empty{font-size:12.5px;color:var(--ink-3);padding:10px 2px;text-align:center}
+
+  textarea{
+    width:100%;min-height:132px;resize:vertical;font:inherit;font-size:13.5px;line-height:1.65;
+    color:var(--ink);background:var(--card-2);border:1px solid var(--line);border-radius:12px;
+    padding:12px 13px;transition:border-color .15s, box-shadow .15s;
+  }
+  textarea::placeholder{color:var(--ink-3)}
+  textarea:focus{outline:none;border-color:#a9c6e4;box-shadow:0 0 0 3px rgba(47,93,140,.14);background:var(--card)}
+  .memo-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+  .saved{font-size:11.5px;color:var(--accent);font-weight:700;opacity:0;transition:opacity .3s}
+  .saved.on{opacity:1}
+  .ghost{
+    appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-3);
+    font:inherit;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:9px;cursor:pointer;
+  }
+  .ghost:hover{color:var(--rose);border-color:#e0bdba}
+
+  /* ---------- links ---------- */
+  .links{display:flex;flex-direction:column;gap:6px}
+  .lnk{
+    display:flex;align-items:center;gap:11px;text-decoration:none;
+    padding:10px 11px;border-radius:12px;border:1px solid transparent;
+    transition:background .15s, border-color .15s;
+  }
+  .lnk:hover{background:var(--card-2);border-color:var(--line-2)}
+  .lnk .ic{
+    width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;
+    background:var(--card-2);border:1px solid var(--line-2);font-size:13px;font-weight:800;
+  }
+  .lnk .t{flex:1;min-width:0}
+  .lnk .t b{display:block;font-size:13.5px;font-weight:750;letter-spacing:-.02em}
+  .lnk .t small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:1px}
+  .lnk .arw{color:#bdb6a6;font-size:13px;flex:none}
+  .safe{
+    margin-top:8px;padding:11px 12px;border-radius:12px;background:var(--card-2);
+    border:1px dashed #d9d3c3;font-size:12px;color:var(--ink-2);line-height:1.65;
+  }
+  @media (prefers-color-scheme: dark){ .safe{border-color:#414a59} }
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;
+    transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    display:flex;align-items:center;gap:8px;
+    max-width:min(88vw,340px);
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 10px 30px -12px rgba(20,26,40,.55), 0 2px 6px rgba(20,26,40,.1);
+    padding:9px 13px 9px 9px;font-size:12.5px;line-height:1.45;color:var(--ink);
+    transition:opacity .22s ease, transform .28s cubic-bezier(.2,1.3,.4,1);
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast .mini{
+    flex:none;width:26px;height:26px;border-radius:9px;background:var(--accent-wash);
+    display:grid;place-items:center;
+  }
+
+  footer{text-align:center;font-size:11.5px;color:var(--ink-3);line-height:1.75;padding:16px 8px 0}
+  footer b{color:var(--ink-2);font-weight:750}
+
+  .pop-in{animation:up .5s ease both}
+  @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+    .pickle,.lid,.glow,.star{animation:none !important}
+    .lid{transform:scaleY(0)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 64 64" role="img" aria-label="피클">
+          <path d="M16 16h32v14H38v18H26V30H16z" fill="#7cc242" stroke="#3d6b1c" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="23" y="21" width="6" height="6" rx="1" fill="#fff"/>
+          <rect x="35" y="21" width="6" height="6" rx="1" fill="#fff"/>
+          <rect x="25" y="23.5" width="3" height="3" fill="#232a33"/>
+          <rect x="37" y="23.5" width="3" height="3" fill="#232a33"/>
+        </svg>
+      </div>
+      <div>
+        <h1>호텔 리브레 비서실</h1>
+        <p>시흥 정왕동 · 30실 · 혼자 쓰는 프런트</p>
+      </div>
+    </div>
+    <div class="clock">
+      <strong id="nowTime">--:--</strong>
+      <span id="nowDate">오늘</span>
+    </div>
+  </header>
+
+  <nav class="chips" aria-label="비서실 둘러보기">
+    <button class="chip on" data-go="room">🏨 프런트</button>
+    <button class="chip" data-go="platforms"><span class="dot"></span>채널 8곳</button>
+    <button class="chip" data-go="schedule">점검 준비</button>
+    <button class="chip" data-go="todo">할 일</button>
+    <button class="chip" data-go="memo">내 메모</button>
+  </nav>
+
+  <main>
+    <!-- ============ FRONT DESK ============ -->
+    <section class="card room-card pop-in" id="room" aria-label="호텔 리브레 프런트">
+      <div class="room">
+        <div class="bubble" id="bubble" aria-live="polite">안녕하세요, 윤아 님!<br>호텔 리브레 프런트예요 🏨</div>
+
+        <svg viewBox="0 0 320 220" role="img" aria-label="밤의 호텔 리브레 프런트. 카운터 위 모니터, 벽의 30실 열쇠함과 달력, 메모판, 창밖 밤 풍경, 그리고 피클이 서 있습니다.">
+          <defs>
+            <pattern id="libreWall" width="16" height="16" patternUnits="userSpaceOnUse">
+              <rect width="16" height="16" fill="#2b3a5e"/>
+              <rect x="0" y="0" width="1" height="16" fill="#33466b"/>
+              <rect x="8" y="0" width="1" height="16" fill="#283553"/>
+            </pattern>
+            <pattern id="librePlank" width="46" height="14" patternUnits="userSpaceOnUse">
+              <rect width="46" height="14" fill="#63452f"/>
+              <rect x="0" y="13" width="46" height="1" fill="#543926"/>
+              <rect x="0" y="0" width="1" height="14" fill="#543926"/>
+              <rect x="23" y="0" width="1" height="7" fill="#6d4c35"/>
+            </pattern>
+            <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#16223a"/><stop offset="1" stop-color="#2c4568"/>
+            </linearGradient>
+            <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e4c179"/><stop offset="1" stop-color="#b8863a"/>
+            </linearGradient>
+          </defs>
+
+          <!-- wall & floor -->
+          <rect x="0" y="0" width="320" height="146" fill="url(#libreWall)"/>
+          <rect x="0" y="138" width="320" height="9" fill="#1f2c49"/>
+          <rect x="0" y="137" width="320" height="1.4" fill="#c8a24a" opacity=".55"/>
+          <rect x="0" y="146" width="320" height="74" fill="url(#librePlank)"/>
+          <ellipse cx="150" cy="182" rx="116" ry="17" fill="#3d2a1d" opacity=".35"/>
+
+          <!-- ceiling lamp -->
+          <rect x="159" y="0" width="2" height="11" fill="#c8a24a"/>
+          <path d="M150 20h18l-4-8h-10z" fill="#e0b968" stroke="#a3802f" stroke-width="1"/>
+          <circle class="glow" cx="159" cy="25" r="9" fill="#ffe6a3" opacity=".65"/>
+
+
+          <!-- corkboard (할 일) -->
+          <g class="obj" data-target="todo" tabindex="0" role="button" aria-label="메모판 — 할 일 보기">
+            <rect x="140" y="26" width="42" height="54" rx="2" fill="#b98a5a" stroke="#8e6535" stroke-width="1.6"/>
+            <rect x="143" y="29" width="36" height="48" fill="#dcb887"/>
+            <rect x="146" y="33" width="13" height="11" fill="#ffe08a" transform="rotate(-3 152 38)"/>
+            <rect x="163" y="32" width="12" height="10" fill="#ffc0cb" transform="rotate(4 169 37)"/>
+            <rect x="148" y="50" width="14" height="10" fill="#cbe3f5" transform="rotate(2 155 55)"/>
+            <rect x="165" y="53" width="10" height="9" fill="#fff0b3" transform="rotate(-4 170 57)"/>
+            <g fill="#6b5334" opacity=".55">
+              <rect x="148" y="37" width="9" height="1"/><rect x="148" y="40" width="7" height="1"/>
+              <rect x="165" y="36" width="8" height="1"/><rect x="165" y="39" width="6" height="1"/>
+              <rect x="150" y="54" width="9" height="1"/><rect x="150" y="57" width="6" height="1"/>
+            </g>
+            <circle cx="152" cy="33" r="1.4" fill="#c9554e"/>
+            <circle cx="169" cy="33" r="1.4" fill="#2f5d8c"/>
+          </g>
+
+          <!-- calendar (점검) -->
+          <g class="obj" data-target="schedule" tabindex="0" role="button" aria-label="달력 — 리뷰 점검 준비 보기">
+            <rect x="192" y="26" width="44" height="54" rx="2" fill="#fdf8ec" stroke="#d9c4a0" stroke-width="1.6"/>
+            <rect x="192" y="26" width="44" height="12" rx="2" fill="#2f5d8c"/>
+            <rect x="192" y="33" width="44" height="5" fill="#2f5d8c"/>
+            <rect x="199" y="22" width="3" height="7" rx="1.4" fill="#b9a58a"/>
+            <rect x="226" y="22" width="3" height="7" rx="1.4" fill="#b9a58a"/>
+            <g fill="#cbb99c">
+              <rect x="199" y="43" width="5" height="4"/><rect x="208" y="43" width="5" height="4"/><rect x="217" y="43" width="5" height="4"/><rect x="226" y="43" width="5" height="4"/>
+              <rect x="199" y="51" width="5" height="4"/><rect x="208" y="51" width="5" height="4"/><rect x="217" y="51" width="5" height="4"/><rect x="226" y="51" width="5" height="4"/>
+              <rect x="199" y="59" width="5" height="4"/><rect x="208" y="59" width="5" height="4"/><rect x="217" y="59" width="5" height="4"/>
+              <rect x="199" y="67" width="5" height="4"/><rect x="208" y="67" width="5" height="4"/>
+            </g>
+            <rect x="225.5" y="66" width="6.5" height="5.5" fill="#c8a24a"/>
+            <text x="214" y="76.5" font-size="4.4" fill="#8a94a6" font-family="inherit" text-anchor="middle" letter-spacing=".3">12월</text>
+          </g>
+
+          <!-- window (night) -->
+          <g aria-hidden="true">
+            <rect x="248" y="18" width="66" height="68" rx="2" fill="#1c2942" stroke="#b8863a" stroke-width="2"/>
+            <rect x="251" y="21" width="60" height="62" fill="url(#nightSky)"/>
+            <circle cx="292" cy="33" r="5.6" fill="#f7ecc6"/>
+            <circle cx="294.4" cy="31.8" r="4.8" fill="#22375a"/>
+            <rect class="star" x="257" y="27" width="1.4" height="1.4" fill="#fff" opacity=".8"/>
+            <rect class="star s2" x="266" y="35" width="1.2" height="1.2" fill="#fff" opacity=".7"/>
+            <rect class="star" x="275" y="25" width="1.2" height="1.2" fill="#fff" opacity=".6"/>
+            <rect class="star s2" x="303" y="44" width="1.2" height="1.2" fill="#fff" opacity=".7"/>
+            <g fill="#16223a">
+              <rect x="252" y="58" width="10" height="25"/>
+              <rect x="264" y="50" width="9" height="33"/>
+              <rect x="275" y="60" width="11" height="23"/>
+              <rect x="288" y="46" width="9" height="37"/>
+              <rect x="299" y="57" width="10" height="26"/>
+            </g>
+            <g fill="#ffd98a">
+              <rect x="254" y="61" width="2" height="2"/><rect x="258" y="61" width="2" height="2"/>
+              <rect x="266" y="54" width="2" height="2"/><rect x="270" y="58" width="2" height="2"/>
+              <rect x="266" y="66" width="2" height="2"/><rect x="277" y="63" width="2" height="2"/>
+              <rect x="282" y="67" width="2" height="2"/><rect x="290" y="50" width="2" height="2"/>
+              <rect x="294" y="56" width="2" height="2"/><rect x="290" y="64" width="2" height="2"/>
+              <rect x="301" y="60" width="2" height="2"/><rect x="305" y="66" width="2" height="2"/>
+            </g>
+            <rect x="281" y="21" width="1.2" height="62" fill="#b8863a" opacity=".45"/>
+            <rect x="251" y="51" width="60" height="1.2" fill="#b8863a" opacity=".45"/>
+            <rect x="244" y="86" width="74" height="5" fill="#1e2a45" stroke="#a3802f" stroke-width="1"/>
+          </g>
+
+          <!-- key cabinet (30실 · 예약·운영) -->
+          <g class="obj" data-target="operations" tabindex="0" role="button" aria-label="열쇠함 — 파트너센터·예약 바로가기 보기">
+            <ellipse cx="277" cy="170" rx="30" ry="3.4" fill="#3d2a1d" opacity=".4"/>
+            <rect x="250" y="114" width="54" height="52" rx="2" fill="#22304e" stroke="#b8863a" stroke-width="1.4"/>
+            <rect x="253" y="117" width="48" height="46" fill="#1b2740"/>
+            <text x="277" y="124" font-size="3.6" fill="#c8a24a" font-family="inherit" text-anchor="middle" letter-spacing=".7">30 ROOMS</text>
+            <circle cx="258.5" cy="130.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="258.1" y="131.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="258.8" y="132.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="266.7" cy="130.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="266.3" y="131.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="267.0" y="132.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="274.9" cy="130.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="274.5" y="131.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="275.2" y="132.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="283.1" cy="130.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="282.8" y="131.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="283.4" y="132.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="291.3" cy="130.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="290.9" y="131.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="291.6" y="132.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="299.5" cy="130.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="299.1" y="131.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="299.8" y="132.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="258.5" cy="137.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="258.1" y="138.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="258.8" y="139.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="266.7" cy="137.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="266.3" y="138.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="267.0" y="139.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="274.9" cy="137.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="274.5" y="138.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="275.2" y="139.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="283.1" cy="137.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="282.8" y="138.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="283.4" y="139.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="291.3" cy="137.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="290.9" y="138.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="291.6" y="139.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="299.5" cy="137.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="299.1" y="138.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="299.8" y="139.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="258.5" cy="144.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="258.1" y="145.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="258.8" y="146.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="266.7" cy="144.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="266.3" y="145.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="267.0" y="146.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="274.9" cy="144.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="274.5" y="145.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="275.2" y="146.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="283.1" cy="144.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="282.8" y="145.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="283.4" y="146.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="291.3" cy="144.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="290.9" y="145.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="291.6" y="146.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="299.5" cy="144.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="299.1" y="145.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="299.8" y="146.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="258.5" cy="151.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="258.1" y="152.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="258.8" y="153.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="266.7" cy="151.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="266.3" y="152.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="267.0" y="153.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="274.9" cy="151.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="274.5" y="152.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="275.2" y="153.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="283.1" cy="151.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="282.8" y="152.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="283.4" y="153.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="291.3" cy="151.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="290.9" y="152.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="291.6" y="153.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="299.5" cy="151.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="299.1" y="152.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="299.8" y="153.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="258.5" cy="158.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="258.1" y="159.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="258.8" y="160.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="266.7" cy="158.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="266.3" y="159.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="267.0" y="160.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="274.9" cy="158.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="274.5" y="159.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="275.2" y="160.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="283.1" cy="158.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="282.8" y="159.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="283.4" y="160.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="291.3" cy="158.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="290.9" y="159.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="291.6" y="160.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <circle cx="299.5" cy="158.0" r="1" fill="none" stroke="#d9b05a" stroke-width=".7"/>
+            <rect x="299.1" y="159.0" width=".7" height="2.6" fill="#d9b05a"/>
+            <rect x="299.8" y="160.8" width="1.2" height=".6" fill="#d9b05a"/>
+            <rect x="253" y="164" width="4" height="6" fill="#182338"/>
+            <rect x="297" y="164" width="4" height="6" fill="#182338"/>
+            <rect x="253" y="148.5" width="48" height=".6" fill="#b8863a" opacity=".28"/>
+          </g>
+
+          <!-- plant -->
+          <g aria-hidden="true">
+            <rect x="9" y="152" width="18" height="14" rx="1.5" fill="#a8754f" stroke="#8a5c3b" stroke-width="1.4"/>
+            <rect x="7" y="150" width="22" height="4" rx="1" fill="#bb8560"/>
+            <rect x="16" y="132" width="4" height="20" fill="#4c7a52"/>
+            <rect x="8" y="136" width="10" height="5" rx="2" fill="#5f9163"/>
+            <rect x="19" y="128" width="10" height="5" rx="2" fill="#71a473"/>
+            <rect x="20" y="142" width="9" height="4" rx="2" fill="#568a5b"/>
+          </g>
+
+          <!-- desk -->
+          <g aria-hidden="true">
+            <rect x="92" y="132" width="158" height="8" rx="1.5" fill="#7a5334" stroke="#5a3b25" stroke-width="1.2"/>
+            <rect x="92" y="133" width="158" height="1.4" fill="#a8763f" opacity=".7"/>
+            <rect x="96" y="140" width="150" height="52" fill="#22304e" stroke="#182338" stroke-width="1.2"/>
+            <rect x="96" y="147" width="150" height="1.3" fill="#b8863a" opacity=".65"/>
+            <rect x="137" y="140" width="1.2" height="52" fill="#b8863a" opacity=".22"/>
+            <rect x="204" y="140" width="1.2" height="52" fill="#b8863a" opacity=".22"/>
+            <rect x="96" y="188" width="150" height="4" fill="#182338"/>
+            <text x="171" y="169" font-size="6.6" fill="#d9b05a" font-family="inherit" text-anchor="middle" letter-spacing="1.4" font-weight="700">HOTEL LIBRE</text>
+            <text x="171" y="179" font-size="3.8" fill="#8fa0c0" font-family="inherit" text-anchor="middle" letter-spacing=".9">시흥 · 30 ROOMS</text>
+          </g>
+
+          <!-- monitor (채널 현황) -->
+          <g class="obj" data-target="platforms" tabindex="0" role="button" aria-label="모니터 — 채널 8곳 현황 보기">
+            <rect x="146" y="92" width="46" height="34" rx="2" fill="#3b4356" stroke="#242b38" stroke-width="1.4"/>
+            <rect x="149" y="95" width="40" height="26" fill="#dbe7f4"/>
+            <g fill="#2f5d8c" opacity=".9">
+              <rect x="152" y="100" width="16" height="2.2"/>
+              <rect x="152" y="105" width="26" height="2"/>
+              <rect x="152" y="109" width="21" height="2"/>
+              <rect x="152" y="113" width="30" height="2"/>
+            </g>
+            <rect x="179" y="96" width="7" height="4" fill="#c8a24a"/>
+            <rect x="166" y="126" width="6" height="5" fill="#4d5567"/>
+            <rect x="157" y="131" width="24" height="3" rx="1" fill="#4d5567"/>
+            <rect x="149" y="96" width="40" height="1.2" fill="#fff" opacity=".55"/>
+          </g>
+
+          <!-- front bell -->
+          <g class="obj" data-target="bell" tabindex="0" role="button" aria-label="프런트 벨 — 인사 받기">
+            <rect x="98" y="116" width="24" height="18" fill="#000" opacity="0" pointer-events="all"/>
+            <rect x="101" y="129.5" width="18" height="2.6" rx="1" fill="#a3802f"/>
+            <path d="M104 129.5q5-9 12 0z" fill="url(#brass)" stroke="#8f6a2a" stroke-width=".8"/>
+            <circle cx="110" cy="120.4" r="1.4" fill="#e0b968"/>
+            <rect x="106" y="124" width="3" height="2" rx="1" fill="#f4dc9f" opacity=".8"/>
+          </g>
+
+          <!-- papers & key card on counter -->
+          <g aria-hidden="true">
+            <rect x="125" y="125" width="14" height="7" fill="#fdfaf2" stroke="#d8cab2" stroke-width=".9"/>
+            <rect x="127" y="127" width="10" height=".9" fill="#cbbba4"/>
+            <rect x="127" y="129" width="7" height=".9" fill="#cbbba4"/>
+            <rect x="208" y="123.5" width="16" height="8" rx="1" fill="#f6f4ee" stroke="#cdbfa6" stroke-width=".9"/>
+            <rect x="210" y="125.5" width="12" height="1.4" fill="#c8a24a"/>
+            <rect x="210" y="128" width="8" height=".9" fill="#b9c3cf"/>
+          </g>
+
+          <!-- PICKLE: ㅍ 모양 -->
+          <g class="pickle" aria-hidden="true">
+            <ellipse cx="66" cy="167" rx="28" ry="3.6" fill="#3d2a1d" opacity=".35"/>
+            <path d="M46 100h40v50h-11v-30h-18v30h-11z" fill="#7cc242" stroke="#3d6b1c" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="48" y="101.5" width="36" height="2.6" rx="1" fill="#a3d95f" opacity=".9"/>
+            <rect x="48" y="121" width="7" height="25" fill="#6cb236" opacity=".55"/>
+            <rect x="77" y="121" width="7" height="25" fill="#6cb236" opacity=".55"/>
+            <rect x="47" y="146" width="9" height="4" rx="1.4" fill="#5fa62c"/>
+            <rect x="76" y="146" width="9" height="4" rx="1.4" fill="#5fa62c"/>
+            <!-- face -->
+            <rect x="53" y="104" width="9" height="9" rx="1.4" fill="#fff"/>
+            <rect x="70" y="104" width="9" height="9" rx="1.4" fill="#fff"/>
+            <rect x="55.5" y="107" width="4" height="4" rx=".7" fill="#232a33"/>
+            <rect x="72.5" y="107" width="4" height="4" rx=".7" fill="#232a33"/>
+            <rect x="55.5" y="107" width="1.5" height="1.5" fill="#fff"/>
+            <rect x="72.5" y="107" width="1.5" height="1.5" fill="#fff"/>
+            <rect class="lid" x="53" y="104" width="9" height="9" rx="1.4" fill="#7cc242"/>
+            <rect class="lid b" x="70" y="104" width="9" height="9" rx="1.4" fill="#7cc242"/>
+            <rect x="62.5" y="115.5" width="7" height="1.8" rx=".9" fill="#3d6b1c"/>
+            <rect x="47.5" y="112.5" width="4" height="2.2" rx="1.1" fill="#eda49a" opacity=".85"/>
+            <rect x="80.5" y="112.5" width="4" height="2.2" rx="1.1" fill="#eda49a" opacity=".85"/>
+            <!-- name tag (staff badge on left leg) -->
+            <rect x="47.5" y="126" width="8" height="5.5" rx="1" fill="#f6f4ee" stroke="#c8a24a" stroke-width=".7"/>
+            <rect x="49" y="127.4" width="5" height=".8" fill="#b8863a"/>
+            <rect x="49" y="129" width="3.4" height=".8" fill="#c9bda6"/>
+          </g>
+        </svg>
+      </div>
+      <p class="hint"><span class="pulse"></span>모니터 · 열쇠함 · 달력 · 메모판을 눌러 보세요</p>
+    </section>
+
+    <!-- ============ PLATFORMS ============ -->
+    <div class="sec-head" id="platforms">
+      <h2><span class="ico">📊</span>채널 8곳 현황</h2>
+      <span class="meta">2026-12-11 공개 정보 기준</span>
+    </div>
+    <section class="card pop-in" aria-labelledby="platforms">
+      <div class="pf-grid">
+        <article class="pf">
+          <div class="who"><span class="pip" style="background:#e0457b"></span>야놀자<span class="badge wait"><span class="d"></span>연동 준비 중</span></div>
+          <div class="fig"><span class="num">4.8</span><span class="cnt">후기 1,678건</span></div>
+          <p class="st">평점·후기만 공개 정보로 채움</p>
+          <a class="go" href="https://partner.yanolja.com" target="_blank" rel="noopener noreferrer">파트너센터 <span>↗</span></a>
+        </article>
+        <article class="pf">
+          <div class="who"><span class="pip" style="background:#f2603c"></span>여기어때<span class="badge wait"><span class="d"></span>연동 준비 중</span></div>
+          <div class="fig"><span class="num">9.7</span><span class="cnt">후기 968건</span></div>
+          <p class="st">평점·후기만 공개 정보로 채움</p>
+          <a class="go" href="https://ad.goodchoice.kr" target="_blank" rel="noopener noreferrer">마케팅센터 <span>↗</span></a>
+        </article>
+        <article class="pf">
+          <div class="who"><span class="pip" style="background:#d9483b"></span>아고다<span class="badge wait"><span class="d"></span>연동 준비 중</span></div>
+          <div class="fig"><span class="num">8.9</span><span class="cnt">후기 538건</span></div>
+          <p class="st">평점·후기만 공개 정보로 채움</p>
+          <a class="go" href="https://ycs.agoda.com" target="_blank" rel="noopener noreferrer">YCS <span>↗</span></a>
+        </article>
+        <article class="pf">
+          <div class="who"><span class="pip" style="background:#2f7de1"></span>트립닷컴<span class="badge wait"><span class="d"></span>연동 준비 중</span></div>
+          <div class="fig"><span class="num">9.0</span><span class="cnt">후기 40건</span></div>
+          <p class="st">평점·후기만 공개 정보로 채움</p>
+          <a class="go" href="https://ebooking.ctrip.com" target="_blank" rel="noopener noreferrer">eBooking <span>↗</span></a>
+        </article>
+        <article class="pf">
+          <div class="who"><span class="pip" style="background:#f0b03c"></span>꿀스테이<span class="badge wait"><span class="d"></span>연동 준비 중</span></div>
+          <div class="fig"><span class="num na">평점 —</span><span class="cnt">후기 —</span></div>
+          <p class="st">공개 수치 확인 전</p>
+          <a class="go" href="https://partner.coolstay.co.kr" target="_blank" rel="noopener noreferrer">파트너센터 <span>↗</span></a>
+        </article>
+        <article class="pf">
+          <div class="who"><span class="pip" style="background:#03c75a"></span>네이버 플레이스<span class="badge wait"><span class="d"></span>연동 준비 중</span></div>
+          <div class="fig"><span class="num na">평점 —</span><span class="cnt">후기 —</span></div>
+          <p class="st">공개 수치 확인 전</p>
+          <a class="go" href="https://new.smartplace.naver.com" target="_blank" rel="noopener noreferrer">스마트플레이스 <span>↗</span></a>
+        </article>
+        <article class="pf">
+          <div class="who"><span class="pip" style="background:#e5a800"></span>익스피디아<span class="badge wait"><span class="d"></span>연동 준비 중</span></div>
+          <div class="fig"><span class="num">8.4</span><span class="cnt">후기 47건</span></div>
+          <p class="st">평점·후기만 공개 정보로 채움</p>
+          <a class="go" href="https://www.expediapartnercentral.com" target="_blank" rel="noopener noreferrer">파트너센터 <span>↗</span></a>
+        </article>
+        <article class="pf">
+          <div class="who"><span class="pip" style="background:#003580"></span>부킹닷컴<span class="badge wait"><span class="d"></span>연동 준비 중</span></div>
+          <div class="fig"><span class="num">7.6</span><span class="cnt">후기 23건</span></div>
+          <p class="st">평점·후기만 공개 정보로 채움</p>
+          <a class="go" href="https://admin.booking.com" target="_blank" rel="noopener noreferrer">관리자 <span>↗</span></a>
+        </article>
+      </div>
+      <p class="note">평점·후기는 공개 페이지에 보이는 값만 적었습니다. 플랫폼마다 만점 기준(5점·10점)이 달라 숫자를 그대로 비교하면 안 됩니다. 8곳 모두 파트너센터 연동 전이라 지금은 현황만 보는 화면입니다.</p>
+    </section>
+
+    <!-- ============ READINESS ============ -->
+    <div class="sec-head" id="schedule">
+      <h2><span class="ico">⏰</span>리뷰 점검 준비</h2>
+      <span class="meta">연동 후 매일 10:00 · 21:00</span>
+    </div>
+    <section class="card pop-in" aria-labelledby="schedule">
+      <div class="next">
+        <div>
+          <div class="k">자동 점검</div>
+          <div class="v" id="autoState">아직 꺼져 있음 <small>· 연동 0 / 8</small></div>
+        </div>
+        <div class="sep" aria-hidden="true"></div>
+        <div>
+          <div class="k">점검 시각</div>
+          <div class="slots"><span class="slot">10:00</span><span class="slot">21:00</span></div>
+        </div>
+      </div>
+      <div class="prog">
+        <div class="bar"><i id="connBar" style="width:0%"></i></div>
+        <div class="pct" id="connPct">0 / 8</div>
+      </div>
+      <ul class="timeline">
+        <li class="now">
+          <span class="t">1</span>파트너센터 계정 확인 — 준비 중
+          <p>야놀자·여기어때는 다른 숙소와 별개 계정이라 호텔 리브레 계정으로 따로 연결해야 합니다. 아고다·부킹닷컴 같은 해외 채널은 로그인 방식이 달라 조금 더 걸릴 수 있어요.</p>
+        </li>
+        <li>
+          <span class="t">2</span>리뷰 자동 점검 켜기 — 연동 다음
+          <p>연결된 채널의 새 리뷰를 매일 10:00·21:00에 확인하고, 새 리뷰가 있으면 정리해서 알려 드립니다.</p>
+        </li>
+        <li>
+          <span class="t">3</span>답글 톤 정하기 — 윤아 님 결정
+          <p>'~습니다'체로 갈지, 리브레만의 문구를 따로 둘지 정하면 그 기준으로 답글을 답니다. 지적·불만 리뷰는 답글 전에 먼저 여쭙습니다.</p>
+        </li>
+      </ul>
+      <p class="note">이 화면은 아직 준비 화면입니다. 연동이 끝나면 실제 점검 결과와 답글 현황으로 채워집니다.</p>
+    </section>
+
+    <!-- ============ TODO ============ -->
+    <div class="sec-head" id="todo">
+      <h2><span class="ico">📝</span>할 일</h2>
+      <span class="meta">내 브라우저에만 저장</span>
+    </div>
+    <section class="card pop-in" aria-labelledby="todo">
+      <div class="prog">
+        <div class="bar"><i id="bar"></i></div>
+        <div class="pct" id="pct">0 / 0</div>
+      </div>
+      <ul class="todo" id="todoList"></ul>
+      <form class="add" id="addForm" autocomplete="off">
+        <input id="todoInput" type="text" placeholder="할 일 추가 (예: 주말 요금표 확인)" maxlength="80" aria-label="새 할 일">
+        <button type="submit">추가</button>
+      </form>
+    </section>
+
+    <!-- ============ MEMO ============ -->
+    <div class="sec-head" id="memo">
+      <h2><span class="ico">🗒️</span>내 메모</h2>
+      <span class="meta">자동 저장</span>
+    </div>
+    <section class="card pop-in" aria-labelledby="memo">
+      <textarea id="memoBox" placeholder="오늘 기억할 것, 연락할 곳, 견적 금액 같은 메모를 여기에 적어 두세요.&#10;예) 주말 요금 인상 폭 — 금·토 +2만원 / 연휴는 따로"></textarea>
+      <div class="memo-foot">
+        <span class="saved" id="saved">저장됨 ✓</span>
+        <button class="ghost" type="button" id="memoClear">메모 비우기</button>
+      </div>
+      <p class="note">이 메모는 <b>윤아 님 기기 브라우저(localStorage)에만</b> 저장되고 어디로도 전송되지 않아요. 대신 브라우저 기록을 지우거나 다른 기기로 열면 보이지 않습니다.</p>
+    </section>
+
+    <!-- ============ OPERATIONS ============ -->
+    <div class="sec-head" id="operations">
+      <h2><span class="ico">🗂️</span>예약 · 운영</h2>
+      <span class="meta">파트너센터 바로가기</span>
+    </div>
+    <section class="card pop-in" aria-labelledby="operations">
+      <div class="links">
+        <a class="lnk" href="https://partner.yanolja.com" target="_blank" rel="noopener noreferrer">
+          <span class="ic" style="color:#c2275c">야</span>
+          <span class="t"><b>야놀자 파트너센터</b><small>후기 답글 · 예약 · 객실 요금</small></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="lnk" href="https://ad.goodchoice.kr" target="_blank" rel="noopener noreferrer">
+          <span class="ic" style="color:#c9451f">여</span>
+          <span class="t"><b>여기어때 마케팅센터</b><small>리얼리뷰 · 객실 · 프로모션</small></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="lnk" href="https://ycs.agoda.com" target="_blank" rel="noopener noreferrer">
+          <span class="ic" style="color:#b03a2e">아</span>
+          <span class="t"><b>아고다 YCS</b><small>리뷰 · 요금 · 예약 현황</small></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="lnk" href="https://ebooking.ctrip.com" target="_blank" rel="noopener noreferrer">
+          <span class="ic" style="color:#2467b8">트</span>
+          <span class="t"><b>트립닷컴 eBooking</b><small>해외 예약 · 리뷰</small></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="lnk" href="https://www.expediapartnercentral.com" target="_blank" rel="noopener noreferrer">
+          <span class="ic" style="color:#9a7400">익</span>
+          <span class="t"><b>익스피디아 파트너센터</b><small>EPC · 예약 · 리뷰</small></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="lnk" href="https://admin.booking.com" target="_blank" rel="noopener noreferrer">
+          <span class="ic" style="color:#003580">부</span>
+          <span class="t"><b>부킹닷컴 관리자</b><small>예약 · 객실 · 게스트 리뷰</small></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="lnk" href="https://partner.coolstay.co.kr" target="_blank" rel="noopener noreferrer">
+          <span class="ic" style="color:#a2671a">꿀</span>
+          <span class="t"><b>꿀스테이 파트너센터</b><small>리뷰 · 예약 현황</small></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="lnk" href="https://new.smartplace.naver.com" target="_blank" rel="noopener noreferrer">
+          <span class="ic" style="color:#03934a">N</span>
+          <span class="t"><b>네이버 스마트플레이스</b><small>플레이스 · 예약 · 리뷰</small></span>
+          <span class="arw">↗</span>
+        </a>
+      </div>
+      <div class="safe">
+        <b>여기에는 두지 않는 것</b><br>
+        투숙객 이름·연락처·예약 내용, 직원 관련 기록, 임대차·법적 분쟁 내용은 이 페이지에 남기지 않아요. 그런 건 피클과의 대화에서 다룹니다.
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <b>호텔 리브레 비서실</b> · 피클이 만든 혼자 쓰는 프런트<br>
+    시흥 호텔 리브레 · 경기도 시흥시 정왕동 1729-7 · 30실<br>
+    숫자는 마지막 공개 정보 기준이고, 메모와 할 일은 이 기기에만 저장됩니다.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- clock ---------- */
+  var days = ['일','월','화','수','목','금','토'];
+  function tick(){
+    var d = new Date();
+    var hh = String(d.getHours()).padStart(2,'0');
+    var mm = String(d.getMinutes()).padStart(2,'0');
+    document.getElementById('nowTime').textContent = hh + ':' + mm;
+    document.getElementById('nowDate').textContent =
+      (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + days[d.getDay()] + '요일';
+  }
+  tick(); setInterval(tick, 15000);
+
+  /* ---------- speech ---------- */
+  var bubble = document.getElementById('bubble');
+  var baseLines = [
+    '안녕하세요, 윤아 님!<br>호텔 리브레 프런트예요 🏨',
+    '채널 8곳의 평점을<br>한 화면에 모아 뒀어요.',
+    '연동만 되면 매일 10시·21시에<br>새 리뷰를 확인할게요.',
+    '달력·메모판·열쇠함을<br>눌러 보세요!'
+  ];
+  var li = 0, holdUntil = 0;
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  var miniPickle = '<span class="mini" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 64 64"><path d="M16 16h32v34H38V34H26v16H16z" fill="#7cc242" stroke="#3d6b1c" stroke-width="4" stroke-linejoin="round"/><rect x="23" y="21" width="6" height="6" rx="1" fill="#fff"/><rect x="35" y="21" width="6" height="6" rx="1" fill="#fff"/><rect x="25" y="23.5" width="3" height="3" fill="#232a33"/><rect x="37" y="23.5" width="3" height="3" fill="#232a33"/></svg></span>';
+  function showToast(html){
+    if (!toastEl) return;
+    toastEl.innerHTML = miniPickle + '<span>' + html + '</span>';
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 3600);
+  }
+  function say(html, holdMs, alsoToast){
+    bubble.innerHTML = html;
+    bubble.classList.remove('flash');
+    void bubble.offsetWidth;
+    bubble.classList.add('flash');
+    if (holdMs){ holdUntil = Date.now() + holdMs; }
+    if (alsoToast){ showToast(html.replace(/<br\s*\/?>/gi, ' ')); }
+  }
+  function rotate(){
+    if (Date.now() < holdUntil) return;
+    li = (li + 1) % baseLines.length;
+    bubble.innerHTML = baseLines[li];
+    bubble.classList.remove('flash');
+    void bubble.offsetWidth;
+    bubble.classList.add('flash');
+  }
+  setInterval(rotate, 9000);
+
+  /* ---------- room objects ---------- */
+  var actions = {
+    platforms: function(){ say('채널 8곳 현황이에요.<br>야놀자 <b>4.8</b> · 여기어때 <b>9.7</b> · 아고다 <b>8.9</b>', 16000, true); goTo('platforms'); },
+    schedule: function(){ say('연동이 끝나면 매일 <b>10시 · 21시</b>에<br>새 리뷰를 확인할게요.', 16000, true); goTo('schedule'); },
+    todo: function(){ say('할 일 보드예요.<br>윤아 님 폰에만 저장됩니다.', 14000, true); goTo('todo'); },
+    operations: function(){ say('열쇠함 옆 서랍엔<br>파트너센터 바로가기가 있어요.', 14000, true); goTo('operations'); },
+    bell: function(){ say('딩동 🔔<br>필요한 건 말씀만 하세요.', 7000, true); }
+  };
+  document.querySelectorAll('.obj').forEach(function(node){
+    var key = node.getAttribute('data-target');
+    var run = function(){ if (actions[key]) actions[key](); };
+    node.addEventListener('click', run);
+    node.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); run(); }
+    });
+  });
+
+  function goTo(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 74;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+    var chip = document.querySelector('.chip[data-go="' + id + '"]');
+    if (chip) setChip(chip);
+  }
+  function setChip(chip){
+    document.querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c === chip); });
+  }
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){ goTo(chip.getAttribute('data-go')); });
+  });
+
+  /* ---------- storage helpers ---------- */
+  function load(key, fallback){
+    try{
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      return JSON.parse(raw);
+    }catch(e){ return fallback; }
+  }
+  function save(key, value){
+    try{ localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch(e){ return false; }
+  }
+
+  /* ---------- todo ---------- */
+  var TODO_KEY = 'libre-office.todos.v1';
+  var defaults = [
+    '파트너센터 8곳 계정 정리',
+    '객실 30실 요금표 확인',
+    '리브레 리뷰 답글 톤 정하기'
+  ];
+  var todos = load(TODO_KEY, null);
+  if (!todos || !Array.isArray(todos)){
+    todos = defaults.map(function(t, i){ return { id: 'd' + i, text: t, done: false }; });
+    save(TODO_KEY, todos);
+  }
+
+  var listEl = document.getElementById('todoList');
+  var barEl = document.getElementById('bar');
+  var pctEl = document.getElementById('pct');
+
+  function renderTodos(){
+    listEl.innerHTML = '';
+    if (!todos.length){
+      var empty = document.createElement('li');
+      empty.className = 'empty';
+      empty.textContent = '할 일이 없어요. 아래에 추가해 보세요.';
+      listEl.appendChild(empty);
+    }
+    todos.forEach(function(t){
+      var li = document.createElement('li');
+      if (t.done) li.className = 'done';
+
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'ck';
+      cb.checked = !!t.done;
+      cb.setAttribute('aria-label', t.text);
+      cb.addEventListener('change', function(){
+        t.done = cb.checked;
+        save(TODO_KEY, todos);
+        renderTodos();
+      });
+
+      var span = document.createElement('span');
+      span.className = 'txt';
+      span.textContent = t.text;
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del';
+      del.textContent = '×';
+      del.setAttribute('aria-label', t.text + ' 삭제');
+      del.addEventListener('click', function(){
+        todos = todos.filter(function(x){ return x !== t; });
+        save(TODO_KEY, todos);
+        renderTodos();
+      });
+
+      li.appendChild(cb); li.appendChild(span); li.appendChild(del);
+      listEl.appendChild(li);
+    });
+
+    var done = todos.filter(function(t){ return t.done; }).length;
+    var total = todos.length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    barEl.style.width = pct + '%';
+    pctEl.textContent = done + ' / ' + total;
+  }
+  renderTodos();
+
+  document.getElementById('addForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var input = document.getElementById('todoInput');
+    var text = input.value.trim();
+    if (!text) return;
+    todos.push({ id: 't' + Date.now(), text: text, done: false });
+    save(TODO_KEY, todos);
+    input.value = '';
+    renderTodos();
+  });
+
+  /* ---------- memo ---------- */
+  var MEMO_KEY = 'libre-office.memo.v1';
+  var memoBox = document.getElementById('memoBox');
+  var savedEl = document.getElementById('saved');
+  memoBox.value = load(MEMO_KEY, '') || '';
+  var memoHidden = null, savedTimer = null;
+  memoBox.addEventListener('input', function(){
+    clearTimeout(memoHidden);
+    memoHidden = setTimeout(function(){
+      var ok = save(MEMO_KEY, memoBox.value);
+      if (ok){
+        savedEl.textContent = '저장됨 ✓';
+        savedEl.classList.add('on');
+        clearTimeout(savedTimer);
+        savedTimer = setTimeout(function(){ savedEl.classList.remove('on'); }, 1600);
+      } else {
+        savedEl.textContent = '저장할 수 없어요 (브라우저 설정)';
+        savedEl.classList.add('on');
+      }
+    }, 320);
+  });
+  document.getElementById('memoClear').addEventListener('click', function(){
+    memoBox.value = '';
+    save(MEMO_KEY, '');
+    savedEl.textContent = '비웠어요';
+    savedEl.classList.add('on');
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(function(){ savedEl.classList.remove('on'); }, 1600);
+    memoBox.focus();
+  });
+
+  /* ---------- chip highlight on scroll ---------- */
+  var sections = ['room','platforms','schedule','todo','memo'];
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var chip = document.querySelector('.chip[data-go="' + en.target.id + '"]');
+        if (chip) setChip(chip);
+      });
+    }, { rootMargin: '-58px 0px -60% 0px', threshold: 0 });
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
